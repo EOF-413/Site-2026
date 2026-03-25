@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="ru" id="html-root">
+
+<head>
+    <base target="_self">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{site_name}} | {{site_slogan}}</title>
+    <meta name="description" content="Панель управления аккаунтом с вкладками для различных разделов">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#3b82f6",
+                        secondary: "#1e40af",
+                        accent: "#f59e0b",
+                        dark: "#1f2937",
+                        light: "#f9fafb"
+                    },
+                    fontFamily: {
+                        'sans': ['Inter', 'system-ui', 'sans-serif']
+                    },
+                    boxShadow: {
+                        'card': '0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)',
+                        'hover': '0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05)'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .tab-button.active {
+            position: relative;
+        }
+        
+        .tab-button.active::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background-color: #3b82f6;
+            border-radius: 3px 3px 0 0;
+        }
+
+        /* ===== ТЁМНАЯ ТЕМА ===== */
+        html.dark body                       { background-color: #111827 !important; color: #f3f4f6 !important; }
+        html.dark header                     { background-color: #1f2937 !important; box-shadow: 0 1px 0 #374151 !important; }
+        html.dark footer                     { background-color: #030712 !important; }
+        html.dark .bg-white                  { background-color: #1f2937 !important; }
+        html.dark .bg-gray-50                { background-color: #111827 !important; }
+        html.dark .bg-gray-100               { background-color: #374151 !important; }
+        html.dark .bg-gray-200               { background-color: #4b5563 !important; }
+        html.dark .text-dark,
+        html.dark .text-gray-800,
+        html.dark .text-gray-900             { color: #f9fafb !important; }
+        html.dark .text-gray-700             { color: #d1d5db !important; }
+        html.dark .text-gray-600             { color: #9ca3af !important; }
+        html.dark .text-gray-500             { color: #6b7280 !important; }
+        html.dark .text-gray-400             { color: #9ca3af !important; }
+        html.dark .border-gray-100,
+        html.dark .border-gray-200,
+        html.dark .border-gray-300           { border-color: #374151 !important; }
+        html.dark .border-t,
+        html.dark .border-b                  { border-color: #374151; }
+        html.dark .divide-gray-100 > * + *   { border-color: #374151 !important; }
+        html.dark .hover\:bg-gray-50:hover,
+        html.dark .hover\:bg-gray-200:hover  { background-color: #374151 !important; }
+        html.dark .bg-blue-50                { background-color: #1e3a5f !important; }
+        html.dark .text-blue-800             { color: #93c5fd !important; }
+        html.dark .text-blue-600             { color: #60a5fa !important; }
+        html.dark .text-blue-700             { color: #93c5fd !important; }
+        html.dark .bg-green-50               { background-color: #052e16 !important; }
+        html.dark .text-green-800,
+        html.dark .text-green-700            { color: #86efac !important; }
+        html.dark .bg-yellow-50              { background-color: #422006 !important; }
+        html.dark .text-yellow-800,
+        html.dark .text-yellow-700           { color: #fde68a !important; }
+        html.dark .bg-red-50                 { background-color: #450a0a !important; }
+        html.dark .text-red-800,
+        html.dark .text-red-700              { color: #fca5a5 !important; }
+        html.dark .bg-orange-50              { background-color: #431407 !important; }
+        html.dark .text-orange-800,
+        html.dark .text-orange-700           { color: #fdba74 !important; }
+        html.dark input[type="text"],
+        html.dark input[type="number"],
+        html.dark input[type="email"],
+        html.dark input[type="password"]     { background-color: #374151 !important; color: #f3f4f6 !important; border-color: #4b5563 !important; }
+        html.dark .tab-button.active         { background-color: #1e3a5f !important; }
+        html.dark .tab-button.active::after  { background-color: #60a5fa !important; }
+        html.dark .shadow-card               { box-shadow: 0 4px 6px rgba(0,0,0,0.5) !important; }
+        html.dark .border-dashed             { border-color: #4b5563 !important; }
+        html.dark .border                    { border-color: #374151 !important; }
+        html.dark .border-green-300          { border-color: #166534 !important; }
+        html.dark .border-red-300            { border-color: #991b1b !important; }
+        html.dark .border-blue-200           { border-color: #1e40af !important; }
+        html.dark .border-orange-200         { border-color: #9a3412 !important; }
+    </style>
+</head>
+
+<body class="min-h-screen bg-gray-50 text-gray-800">
+    <header class="bg-white shadow-sm sticky top-0 z-10">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="flex items-center space-x-3 mb-4 md:mb-0">
+                    <div class="w-10 h-10 bg-primary rounded-full flex items-center justify-center">
+                        <i class="fas fa-user text-white text-lg"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold text-dark">{{site_name}}</h1>
+                        <p class="text-sm text-gray-500">{{site_slogan}}</p>
+                    </div>
+                </div>
+                <div class="relative">
+                    {% if is_auth %}
+                        <button id="profileBtn" class="flex items-center space-x-3 bg-gray-100 rounded-full px-4 py-2 hover:bg-gray-200 transition-all cursor-pointer border-none outline-none">
+                            <img src="{{ user_avatar if user_avatar and user_avatar != 'None' else 'https://img.icons8.com/?size=1200&id=RHLuYrY4GjUv&format=png' }}" alt="Аватар" class="w-8 h-8 rounded-full object-cover shadow-sm">
+                            <span id="header-username" class="font-medium text-gray-700">{{user_name}} {{user_family}}</span>
+                            <i class="fas fa-chevron-down text-gray-500 text-xs"></i>
+                        </button>
+                        <div id="dropdownMenu" class="hidden absolute right-0 mt-2 w-56 bg-white shadow-xl rounded-xl border border-gray-100 z-50 overflow-hidden">
+                            <div class="px-4 py-4 bg-gray-50 border-b border-gray-100">
+                                <p class="text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-3">Управление фото</p>
+                                <div class="flex flex-col items-center space-y-3">
+                                    <div class="relative">
+                                        <img src="{{ user_avatar if user_avatar and user_avatar != 'None' else 'https://img.icons8.com/?size=1200&id=RHLuYrY4GjUv&format=png' }}" alt="Аватар" class="w-16 h-16 rounded-full object-cover border-2 border-white shadow-md">
+                                        <div class="absolute bottom-0 right-0 w-4 h-4 bg-green-500 border-2 border-white rounded-full"></div>
+                                    </div>
+                                    <form action="/upload_avatar" method="POST" enctype="multipart/form-data" class="w-full">
+                                        <label class="flex items-center justify-center space-x-2 w-full px-3 py-2 bg-white border border-gray-200 rounded-lg shadow-sm cursor-pointer hover:bg-blue-50 hover:border-blue-200 hover:text-blue-600 transition-all group">
+                                            <i class="fas fa-image text-gray-400 group-hover:text-blue-500 text-xs"></i>
+                                            <span class="text-[11px] font-semibold text-gray-600 group-hover:text-blue-600">Выбрать новое фото</span>
+                                            <input type="file" name="avatar_file" class="hidden" accept="image/*" onchange="this.form.submit()">
+                                        </label>
+                                    </form>
+                                </div>
+                            </div>
+                            <div class="py-1">
+                                <a href="javascript:void(0)" onclick="openTabFromMenu('account')" class="flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-blue-50">
+                                    <i class="fas fa-user-circle mr-3 text-gray-400"></i> Мой профиль
+                                </a>
+                                <a href="javascript:void(0)" onclick="openTabFromMenu('settings')" class="flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-blue-50">
+                                    <i class="fas fa-cog mr-3 text-gray-400"></i> Настройки
+                                </a>
+                                <hr class="my-1 border-gray-100">
+                                <a href="/logout" class="flex items-center px-4 py-2 text-sm text-red-600 hover:bg-red-50 transition-colors">
+                                    <i class="fas fa-sign-out-alt mr-3 text-red-400"></i> Выйти
+                                </a>
+                            </div>
+                        </div>
+                    {% else %}
+                        <div class="flex items-center space-x-3">
+                            <a href="/login" class="px-4 py-2 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Войти</a>
+                            <a href="/register" class="px-5 py-2 text-sm font-semibold text-white bg-blue-600 rounded-full hover:bg-blue-700 transition-all shadow-md hover:shadow-lg">Зарегистрироваться</a>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-4 py-8">
+        <div class="flex flex-col lg:flex-row gap-8">
+            <aside class="lg:w-1/4">
+                <!-- Левое меню с кнопками -->
+                <div class="bg-white rounded-xl shadow-card overflow-hidden">
+                    <div class="p-6 border-b">
+                        <h2 class="text-lg font-semibold text-dark">Меню</h2>
+                        <p class="text-sm text-gray-500 mt-1">Быстрая навигация</p>
+                    </div>
+                    <nav class="p-4">
+                        <div class="space-y-2">
+                            <button onclick="showNotification('Игровой раздел скоро появится!')" class="w-full text-left px-4 py-3 flex items-center space-x-3 hover:bg-gray-50 rounded-lg transition-colors group">
+                                <i class="fas fa-gamepad text-purple-500 text-lg w-6"></i>
+                                <span class="text-gray-700 group-hover:text-purple-600">Игровой раздел</span>
+                                <i class="fas fa-arrow-right text-gray-300 text-xs ml-auto opacity-0 group-hover:opacity-100 transition-opacity"></i>
+                            </button>
+
+                            <button onclick="showNotification('Музыкальный плеер в разработке!')" class="w-full text-left px-4 py-3 flex items-center space-x-3 hover:bg-gray-50 rounded-lg transition-colors group">
+                                <i class="fas fa-music text-green-500 text-lg w-6"></i>
+                                <span class="text-gray-700 group-hover:text-green-600">Музыкальный плеер</span>
+                                <i class="fas fa-arrow-right text-gray-300 text-xs ml-auto opacity-0 group-hover:opacity-100 transition-opacity"></i>
+                            </button>
+
+                            <button onclick="showNotification('Галерея изображений скоро будет доступна!')" class="w-full text-left px-4 py-3 flex items-center space-x-3 hover:bg-gray-50 rounded-lg transition-colors group">
+                                <i class="fas fa-images text-blue-500 text-lg w-6"></i>
+                                <span class="text-gray-700 group-hover:text-blue-600">Медиагалерея</span>
+                                <i class="fas fa-arrow-right text-gray-300 text-xs ml-auto opacity-0 group-hover:opacity-100 transition-opacity"></i>
+                            </button>
+
+                            <button onclick="showNotification('Чат с друзьями будет добавлен позже!')" class="w-full text-left px-4 py-3 flex items-center space-x-3 hover:bg-gray-50 rounded-lg transition-colors group">
+                                <i class="fas fa-comments text-yellow-500 text-lg w-6"></i>
+                                <span class="text-gray-700 group-hover:text-yellow-600">Чат с друзьями</span>
+                                <i class="fas fa-arrow-right text-gray-300 text-xs ml-auto opacity-0 group-hover:opacity-100 transition-opacity"></i>
+                            </button>
+
+                            <button onclick="showNotification('Прогноз погоды скоро появится!')" class="w-full text-left px-4 py-3 flex items-center space-x-3 hover:bg-gray-50 rounded-lg transition-colors group">
+                                <i class="fas fa-cloud-sun text-cyan-500 text-lg w-6"></i>
+                                <span class="text-gray-700 group-hover:text-cyan-600">Прогноз погоды</span>
+                                <i class="fas fa-arrow-right text-gray-300 text-xs ml-auto opacity-0 group-hover:opacity-100 transition-opacity"></i>
+                            </button>
+
+                            <button onclick="showNotification('Календарь событий в разработке!')" class="w-full text-left px-4 py-3 flex items-center space-x-3 hover:bg-gray-50 rounded-lg transition-colors group">
+                                <i class="fas fa-calendar-alt text-red-500 text-lg w-6"></i>
+                                <span class="text-gray-700 group-hover:text-red-600">Календарь</span>
+                                <i class="fas fa-arrow-right text-gray-300 text-xs ml-auto opacity-0 group-hover:opacity-100 transition-opacity"></i>
+                            </button>
+
+                            <button onclick="showNotification('Блокнот для заметок будет добавлен!')" class="w-full text-left px-4 py-3 flex items-center space-x-3 hover:bg-gray-50 rounded-lg transition-colors group">
+                                <i class="fas fa-sticky-note text-indigo-500 text-lg w-6"></i>
+                                <span class="text-gray-700 group-hover:text-indigo-600">Быстрые заметки</span>
+                                <i class="fas fa-arrow-right text-gray-300 text-xs ml-auto opacity-0 group-hover:opacity-100 transition-opacity"></i>
+                            </button>
+
+                            <button onclick="showNotification('Расширенная статистика в разработке!')" class="w-full text-left px-4 py-3 flex items-center space-x-3 hover:bg-gray-50 rounded-lg transition-colors group">
+                                <i class="fas fa-chart-line text-orange-500 text-lg w-6"></i>
+                                <span class="text-gray-700 group-hover:text-orange-600">Расширенная статистика</span>
+                                <i class="fas fa-arrow-right text-gray-300 text-xs ml-auto opacity-0 group-hover:opacity-100 transition-opacity"></i>
+                            </button>
+                        </div>
+                    </nav>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-card p-6 mt-6">
+                    <h3 class="font-semibold text-dark mb-4">Краткая статистика</h3>
+                    <div class="space-y-4">
+                        <div>
+                            <div class="flex justify-between text-sm">
+                                <span class="text-gray-600">Сайт закончен на</span>
+                                <span class="font-medium">65/100%</span>
+                            </div>
+                            <div class="h-2 bg-gray-200 rounded-full mt-1 overflow-hidden">
+                                <div class="h-full bg-primary rounded-full" style="width: 65%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <div class="lg:w-3/4">
+                <div id="tab-content-container" class="space-y-8"></div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-dark text-white mt-12">
+        <div class="container mx-auto px-4 py-8">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-6 md:mb-0">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center">
+                            <i class="fas fa-user text-primary text-lg"></i>
+                        </div>
+                        <div>
+                            <h2 class="text-xl font-bold">{{site_name}}</h2>
+                            <p class="text-gray-300 text-sm">{{site_slogan}}</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex flex-wrap gap-6">
+                    <ul id="footer-links" class="flex flex-wrap gap-6"></ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-6 text-center text-gray-400 text-sm">
+                <p class="mt-2">Версия {{site_version}}-{{site_version_info}}.</p>
+                <p>&copy; {{year}} {{site_name}}. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // --- HTML для вкладки "Настройки аккаунта" ---
+        const accountSettingsHtml = `
+        <div class="space-y-6">
+            <div class="bg-white rounded-xl shadow-card p-6">
+                <h3 class="text-lg font-semibold text-dark mb-1">Данные профиля</h3>
+                <p class="text-gray-500 text-sm mb-5">Изменить имя, фамилию и email</p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+                    <div><label class="block text-sm font-medium text-gray-600 mb-2">Имя</label><input type="text" id="profile-name" value="{{user_name}}" class="w-full border-2 border-gray-200 rounded-lg px-4 py-3 focus:outline-none focus:border-blue-500 transition-colors"></div>
+                    <div><label class="block text-sm font-medium text-gray-600 mb-2">Фамилия</label><input type="text" id="profile-family" value="{{user_family}}" class="w-full border-2 border-gray-200 rounded-lg px-4 py-3 focus:outline-none focus:border-blue-500 transition-colors"></div>
+                </div>
+                <div class="mb-5"><label class="block text-sm font-medium text-gray-600 mb-2">Email</label><input type="email" id="profile-mail" value="{{user_mail}}" class="w-full border-2 border-gray-200 rounded-lg px-4 py-3 focus:outline-none focus:border-blue-500 transition-colors"></div>
+                <div id="profile-save-msg" class="mb-3 text-sm"></div>
+                <button onclick="saveProfile()" class="flex items-center gap-2 px-6 py-3 bg-blue-600 text-white font-semibold rounded-lg hover:bg-blue-700 transition-all shadow-md"><i class="fas fa-save"></i> Сохранить изменения</button>
+            </div>
+            <div class="bg-white rounded-xl shadow-card p-6">
+                <h3 class="text-lg font-semibold text-dark mb-1">Фото профиля</h3>
+                <p class="text-gray-500 text-sm mb-5">Загрузите изображение в формате JPG или PNG</p>
+                <div class="flex items-center gap-6">
+                    <img src="{{ user_avatar if user_avatar and user_avatar != 'None' else 'https://img.icons8.com/?size=1200&id=RHLuYrY4GjUv&format=png' }}" alt="Аватар" class="w-24 h-24 rounded-full object-cover border-4 border-gray-100 shadow-md flex-shrink-0">
+                    <div class="flex-1">
+                        <form action="/upload_avatar" method="POST" enctype="multipart/form-data">
+                            <label class="flex items-center justify-center gap-3 w-full px-4 py-5 bg-gray-50 border-2 border-dashed border-gray-300 rounded-xl cursor-pointer hover:bg-blue-50 hover:border-blue-400 transition-all group">
+                                <i class="fas fa-cloud-upload-alt text-2xl text-gray-400 group-hover:text-blue-500"></i>
+                                <div><p class="font-semibold text-gray-700 group-hover:text-blue-600">Выбрать новое фото</p><p class="text-xs text-gray-400 mt-0.5">JPG, PNG до 5 МБ</p></div>
+                                <input type="file" name="avatar_file" class="hidden" accept="image/*" onchange="this.form.submit()">
+                            </label>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>`;
+
+        // --- HTML для вкладки "Настройки системы" ---
+        const systemSettingsHtml = `
+        <div class="space-y-6">
+            <div class="bg-white rounded-xl shadow-card p-6">
+                <h3 class="text-lg font-semibold text-dark mb-1">Внешний вид</h3>
+                <p class="text-gray-500 text-sm mb-5">Выберите тему оформления интерфейса</p>
+                <div class="grid grid-cols-2 gap-3">
+                    <button id="btn-theme-light" onclick="setTheme('light')" class="flex items-center justify-center gap-3 py-4 px-4 rounded-xl border-2 transition-all font-medium text-gray-700">
+                        <i class="fas fa-sun text-yellow-500 text-lg"></i> <span>Светлая</span>
+                    </button>
+                    <button id="btn-theme-dark" onclick="setTheme('dark')" class="flex items-center justify-center gap-3 py-4 px-4 rounded-xl border-2 transition-all font-medium text-gray-700">
+                        <i class="fas fa-moon text-blue-400 text-lg"></i> <span>Тёмная</span>
+                    </button>
+                </div>
+            </div>
+        </div>`;
+
+        const tabsData = [
+            {
+                "id": "account",
+                "label": "Настройки аккаунта",
+                "icon": "fas fa-user-circle",
+                "active": true,
+                "customHtml": accountSettingsHtml,
+                "content": {
+                    "title": "Настройки аккаунта",
+                    "description": "Управление личными данными и фото профиля",
+                    "sections": []
+                }
+            },
+            {
+                "id": "settings",
+                "label": "Настройки системы",
+                "icon": "fas fa-cog",
+                "active": false,
+                "customHtml": systemSettingsHtml,
+                "content": {
+                    "title": "Настройки системы",
+                    "description": "Настройки интерфейса и темы оформления",
+                    "sections": []
+                }
+            }
+        ];
+
+        const footerLinksData = [];
+
+        // --- Функция показа уведомлений ---
+        function showNotification(message) {
+            const notification = document.createElement('div');
+            notification.className = 'fixed bottom-4 right-4 bg-gray-800 text-white px-6 py-3 rounded-lg shadow-lg z-50 animate-pulse';
+            notification.innerHTML = `
+                <div class="flex items-center space-x-3">
+                    <i class="fas fa-info-circle text-blue-400"></i>
+                    <span>${message}</span>
+                </div>
+            `;
+            document.body.appendChild(notification);
+
+            setTimeout(() => {
+                notification.style.opacity = '0';
+                notification.style.transition = 'opacity 0.5s';
+                setTimeout(() => {
+                    if (notification.parentNode) {
+                        notification.remove();
+                    }
+                }, 500);
+            }, 3000);
+        }
+
+        // --- Обработка выпадающего меню профиля ---
+        const btn = document.getElementById('profileBtn');
+        const menu = document.getElementById('dropdownMenu');
+        if (btn && menu) {
+            btn.addEventListener('click', (event) => {
+                event.stopPropagation();
+                menu.classList.toggle('hidden');
+            });
+            document.addEventListener('click', () => {
+                menu.classList.add('hidden');
+            });
+        }
+
+        // --- Функция рендеринга контента вкладок ---
+        function renderTabContent(tab) {
+            if (tab.customHtml) {
+                return `
+                    <div id="tab-${tab.id}" class="tab-content ${tab.active ? 'active' : ''}">
+                        <div class="mb-8">
+                            <h2 class="text-2xl font-bold text-dark">${tab.content.title}</h2>
+                            <p class="text-gray-600 mt-2">${tab.content.description}</p>
+                        </div>
+                        ${tab.customHtml}
+                    </div>
+                `;
+            }
+            // Рендеринг для обычных вкладок
+            const sectionsHtml = (tab.content.sections || []).map(section => `
+                <div class="bg-white rounded-xl shadow-card p-6">
+                    <h3 class="text-lg font-semibold text-dark mb-4">${section.title}</h3>
+                    <div class="space-y-4">
+                        ${section.items.map(item => `
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between py-3 border-b border-gray-100 last:border-0">
+                                <div class="mb-2 sm:mb-0"><span class="font-medium text-gray-700">${item.label}</span></div>
+                                <div class="flex items-center"><span ${item.valueId ? `id="${item.valueId}"` : ''} class="text-gray-900">${item.value}</span></div>
+                            </div>
+                        `).join("")}
+                    </div>
+                </div>
+            `).join("");
+            const actionsHtml = (tab.content.actions || []).map(action => `
+                <button class="px-5 py-2.5 rounded-lg flex items-center space-x-2 transition-all ${action.type === 'primary' ? 'bg-primary text-white hover:bg-secondary' : action.type === 'secondary' ? 'bg-gray-100 text-gray-800 hover:bg-gray-200' : 'border border-gray-300 text-gray-700 hover:bg-gray-50'}">
+                    <i class="${action.icon}"></i><span>${action.label}</span>
+                </button>
+            `).join("");
+            return `
+                <div id="tab-${tab.id}" class="tab-content ${tab.active ? 'active' : ''}">
+                    <div class="mb-8"><h2 class="text-2xl font-bold text-dark">${tab.content.title}</h2><p class="text-gray-600 mt-2">${tab.content.description}</p></div>
+                    <div class="space-y-6">${sectionsHtml}</div>
+                    <div class="mt-8 pt-6 border-t border-gray-200"><div class="flex flex-wrap gap-3">${actionsHtml}</div></div>
+                </div>
+            `;
+        }
+
+        function renderFooterLinks(links) {
+            return links.map(link => `<li><a href="${link.href}" class="flex items-center space-x-2 text-gray-300 hover:text-white transition-colors"><i class="${link.icon}"></i><span>${link.label}</span></a></li>`).join("");
+        }
+
+        // --- Инициализация контента ---
+        document.getElementById("tab-content-container").innerHTML = tabsData.map(tab => renderTabContent(tab)).join("");
+        document.getElementById("footer-links").innerHTML = renderFooterLinks(footerLinksData);
+
+        // --- Управление темой ---
+        const _savedTheme = localStorage.getItem('theme') || 'light';
+        document.getElementById('html-root').classList.toggle('dark', _savedTheme === 'dark');
+
+        // --- Функция для открытия вкладок из меню профиля ---
+        function openTabFromMenu(tabName) {
+            const dropdown = document.getElementById('dropdownMenu');
+            if(dropdown) dropdown.classList.add('hidden');
+
+            const tabContents = document.querySelectorAll('.tab-content');
+            const tabTitles = document.querySelectorAll('#tab-content-container > div');
+
+            tabContents.forEach(content => content.classList.remove('active'));
+
+            const activeContent = document.getElementById(`tab-${tabName}`);
+            if (activeContent) activeContent.classList.add('active');
+
+            history.pushState(null, '', `?tab=${tabName}`);
+        }
+        window.openTabFromMenu = openTabFromMenu;
+
+        // --- Функции для сохранения профиля и смены темы ---
+        function saveProfile() {
+            const name = (document.getElementById('profile-name') || {}).value || '';
+            const family = (document.getElementById('profile-family') || {}).value || '';
+            const mail = (document.getElementById('profile-mail') || {}).value || '';
+            const msgEl = document.getElementById('profile-save-msg');
+            const fd = new FormData();
+            fd.append('user_name', name.trim()); fd.append('user_family', family.trim()); fd.append('user_mail', mail.trim());
+            fetch('/update_profile', { method: 'POST', body: fd })
+                .then(r => r.json())
+                .then(data => {
+                    if (data.success) {
+                        if(msgEl) msgEl.innerHTML = `<span class="text-green-600"><i class="fas fa-check-circle mr-1"></i>Сохранено!</span>`;
+                        const hdr = document.getElementById('header-username'); 
+                        if(hdr) hdr.textContent = data.user_name + ' ' + data.user_family;
+                    } else { 
+                        if(msgEl) msgEl.innerHTML = `<span class="text-red-600"><i class="fas fa-times-circle mr-1"></i>${data.error}</span>`; 
+                    }
+                    setTimeout(() => { if(msgEl) msgEl.innerHTML = ''; }, 3000);
+                })
+                .catch(() => { if(msgEl) msgEl.innerHTML = `<span class="text-red-600">Ошибка соединения</span>`; });
+        }
+
+        function setTheme(theme) {
+            localStorage.setItem('theme', theme);
+            document.getElementById('html-root').classList.toggle('dark', theme === 'dark');
+            updateThemeButtons(theme);
+        }
+        
+        function updateThemeButtons(theme) {
+            const lightBtn = document.getElementById('btn-theme-light');
+            const darkBtn = document.getElementById('btn-theme-dark');
+            if (!lightBtn || !darkBtn) return;
+            const activeClass = ['border-blue-500', 'bg-blue-50', 'text-blue-700'];
+            const inactiveClass = ['border-gray-200', 'text-gray-700'];
+            if (theme === 'dark') {
+                lightBtn.classList.remove(...activeClass); lightBtn.classList.add(...inactiveClass);
+                darkBtn.classList.add(...activeClass); darkBtn.classList.remove(...inactiveClass);
+            } else {
+                darkBtn.classList.remove(...activeClass); darkBtn.classList.add(...inactiveClass);
+                lightBtn.classList.add(...activeClass); lightBtn.classList.remove(...inactiveClass);
+            }
+        }
+
+        // --- Экспорт глобальных функций ---
+        window.setTheme = setTheme;
+        window.saveProfile = saveProfile;
+        window.updateThemeButtons = updateThemeButtons;
+        window.showNotification = showNotification;
+
+        // --- Инициализация кнопок темы ---
+        setTimeout(() => {
+            updateThemeButtons(localStorage.getItem('theme') || 'light');
+        }, 100);
+        
+        // --- Обработка параметра tab в URL ---
+        const urlTab = new URLSearchParams(window.location.search).get('tab');
+        if (urlTab && (urlTab === 'account' || urlTab === 'settings')) {
+            openTabFromMenu(urlTab);
+        } else {}
+    </script>
+</body>
+</html>
