@@ -1,16 +1,16 @@
-import sqlite3
+from sqlite3 import Row, connect
 from os import path
 
 
 class Database:
-    "Database"
+    "Функции для работы с базой данных."
     def __init__(self, db_filename: str = 'main.db'):
         self.db_path = path.join('database', db_filename)
 
     def get_connection(self):
         "Возвращает соединение и курсор."
-        conn = sqlite3.connect(self.db_path)
-        conn.row_factory = sqlite3.Row
+        conn = connect(self.db_path)
+        conn.row_factory = Row
         return conn, conn.cursor()
 
     def connection_done(self, conn):
@@ -32,7 +32,6 @@ class Database:
                 user_family TEXT NOT NULL,
                 user_avatar TEXT,
                 user_config TEXT,
-                user_session TEXT,
                 user_create_date TEXT,
                 user_last_visit TEXT
             )

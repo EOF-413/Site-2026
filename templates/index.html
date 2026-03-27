@@ -46,7 +46,7 @@
         .tab-content.active {
             display: block;
         }
-        
+
         @keyframes fadeIn {
             from { opacity: 0; transform: translateY(10px); }
             to { opacity: 1; transform: translateY(0); }
@@ -55,7 +55,7 @@
         .tab-button.active {
             position: relative;
         }
-        
+
         .tab-button.active::after {
             content: '';
             position: absolute;
@@ -492,7 +492,7 @@
                         if(msgEl) msgEl.innerHTML = `<span class="text-green-600"><i class="fas fa-check-circle mr-1"></i>Сохранено!</span>`;
                         const hdr = document.getElementById('header-username'); 
                         if(hdr) hdr.textContent = data.user_name + ' ' + data.user_family;
-                    } else { 
+                    } else {
                         if(msgEl) msgEl.innerHTML = `<span class="text-red-600"><i class="fas fa-times-circle mr-1"></i>${data.error}</span>`; 
                     }
                     setTimeout(() => { if(msgEl) msgEl.innerHTML = ''; }, 3000);
@@ -505,7 +505,7 @@
             document.getElementById('html-root').classList.toggle('dark', theme === 'dark');
             updateThemeButtons(theme);
         }
-        
+
         function updateThemeButtons(theme) {
             const lightBtn = document.getElementById('btn-theme-light');
             const darkBtn = document.getElementById('btn-theme-dark');
@@ -531,7 +531,7 @@
         setTimeout(() => {
             updateThemeButtons(localStorage.getItem('theme') || 'light');
         }, 100);
-        
+
         // --- Обработка параметра tab в URL ---
         const urlTab = new URLSearchParams(window.location.search).get('tab');
         if (urlTab && (urlTab === 'account' || urlTab === 'settings')) {
